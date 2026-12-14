@@ -96,6 +96,16 @@ html.loop .mmap{display:grid}
 .pbg{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none}
 #wl{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
 .wheelw,.fwr{z-index:1}
+#wtop{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}
+#ppt{fill:none;stroke:#C9A86A;stroke-width:2.5;stroke-dasharray:3 10;stroke-linecap:round;opacity:.85}
+#pp{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;will-change:transform}
+#pp svg{position:absolute;left:-30px;top:-30px;width:60px;height:60px;overflow:visible;filter:drop-shadow(0 14px 6px rgba(0,0,0,.35))}
+@media(max-width:760px){#pp svg{left:-22px;top:-22px;width:44px;height:44px}}
+.pbg{display:none}
+.blk{width:clamp(230px,19vw,300px)!important;padding:24px 24px 20px!important;font-size:clamp(26px,2.3vw,38px)!important}
+.blk b{font-size:18px!important}
+.gvb{height:max(56vh,440px)!important}
+@media(max-width:820px){.blk{width:44vw!important;font-size:20px!important;padding:14px!important}}
 </style>
 </head>
 <body>
@@ -555,6 +565,8 @@ html.loop .mmap{display:grid}
   <p class="ftl">Go on, smash my name. It always rebuilds.</p>
   <div class="foot"><span>© 2026 Kirubhakaran S</span><span>Designed and built in Coimbatore</span><a href="#home" style="color:var(--paper)">Back to top ↑</a></div>
 </section>
+<svg id="wtop" aria-hidden="true"><path id="ppt" d=""/></svg>
+<div id="pp" aria-hidden="true"><svg viewBox="-32 -32 64 64"><polygon points="28,0 -24,-18 -12,0" fill="#FFF8E6"/><polygon points="28,0 -12,0 -24,18" fill="#E6D7B8"/><polygon points="28,0 -12,0 -16,6" fill="#AB8D6F"/><path d="M28 0 L-24 -18 L-12 0 L-24 18 Z" fill="none" stroke="#26150D" stroke-width="1.6" stroke-linejoin="round"/><path d="M28 0 L-12 0" stroke="#26150D" stroke-width="1.2"/></svg></div>
 </div>
 <canvas id="tfx" aria-hidden="true"></canvas>
 <div class="mmap" id="mmap" role="navigation" aria-label="Map of the loop"></div>
@@ -969,7 +981,7 @@ const PORT=(()=>{const P={step(){}};if(!window.THREE)return P;
 
 /* ================= skills: cards on the floor ================= */
 const GV=(()=>{const box=$('#gvb'),info=$('#gvi'),Gv={vis:false,step(){},kick(){}};
- const items=[...SERV.map((s,i)=>({h:`<b>No. ${i+1}</b>${esc(s.h)}`,c:'blk',s:i,col:CARDC[i]})),...STACK.map((t,i)=>({h:esc(t),c:'chp',col:CHIPC[(i*5)%CHIPC.length]}))];
+ const items=[...SERV.map((s,i)=>({h:`<b>No. ${i+1}</b>${esc(s.h)}`,c:'blk',s:i,col:CARDC[i]}))];
  box.insertAdjacentHTML('beforeend',items.map(it=>`<div class="gi ${it.c}" style="background:${it.col[0]};color:${it.col[1]}"${it.s!=null?` data-s="${it.s}" role="button" tabindex="0" aria-label="${esc(SERV[it.s].h)}"`:''}>${it.h}</div>`).join(''));
  const els=[...box.querySelectorAll('.gi')];let curS=-1;
  const showS=i=>{if(i===curS)return;curS=i;const s=SERV[i];info.innerHTML=`<span class="no">0${i+1}</span><h3 class="h">${esc(s.h)}</h3><p>${esc(s.p)}</p><div class="chips">${s.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div><div class="seen">Seen in ${esc(s.w)}</div>`;
@@ -1317,7 +1329,7 @@ const TFX=(()=>{const cv=$('#tfx'),x=cv.getContext('2d');let W=0,H=0;const R=Mat
   (t,time)=>{const a=$('#heroPic').getBoundingClientRect();for(const p of pix){const k=clamp((t-p.d*.35)/.6),e=sm(k);if(k<=0||k>=1)continue;const sx=p.x*W,sy=H*1.05,ex=a.left+a.width*(.15+p.tx*.7),ey=a.top+a.height*(.05+p.ty*.8);
     x.globalAlpha=Math.min(1,(1-k)*5);x.fillStyle=p.c;x.fillRect(lerp(sx,ex,e)+Math.sin(e*Math.PI)*Math.cos(p.d*20)*120,lerp(sy,ey,e),4,4)}x.globalAlpha=1}];
  let drawn=false;
- return{step(st,time){if(!st||st.s.dwell||reduce){if(drawn){x.clearRect(0,0,W,H);drawn=false}return}x.clearRect(0,0,W,H);drawn=true;FX[st.s.i](st.s.t,time)},clear(){x.clearRect(0,0,W,H);drawn=false}}})();
+ return{step(st,time){if(!st||st.s.dwell||reduce||![0,6,7].includes(st.s.i)){if(drawn){x.clearRect(0,0,W,H);drawn=false}return}x.clearRect(0,0,W,H);drawn=true;FX[st.s.i](st.s.t,time)},clear(){x.clearRect(0,0,W,H);drawn=false}}})();
 
 /* roller coaster behind the giant wheel */
 const COAST=(()=>{const cv=$('#coast');if(!cv)return{step(){}};const x=cv.getContext('2d');let w=0,h=0;
@@ -1393,6 +1405,22 @@ const BGM=(()=>{const pans=LOOP.pans,cvs=pans.map((p,i)=>{if(!ACT.bg[i])return n
   if(s.dwell)draw(s.i,s.loc,time,'dwell');else{draw(s.i,1,time,'out');draw((s.i+1)%N,0,time,'in')}
   const near=s.i===4||s.i===5||(!s.dwell&&s.i===3);if(near){gutter(g);const c=ACT.circuit(g.W,g.H,g.SX);$$('#wl .wc').forEach((e,k)=>{const[px,py,a]=ACT.at(c,ACT.cs()-k*48);e.setAttribute('transform',`translate(${px+2*g.SX} ${py+2*g.SY}) rotate(${a*57.3})`)})}}}})();
 
+/* ================= one paper plane flies the whole loop and ties the rooms together ================= */
+const PLANE=(()=>{const G=[[0,0],[1,0],[2,0],[2,1],[2,2],[1,2],[0,2],[0,1]];
+ const WP=[[[.55,.985],[.40,.58],[.985,.44]],[[.015,.44],[.5,.075],[.985,.16]],[[.015,.16],[.47,.40],[.62,.985]],[[.62,.015],[.47,.37],[.52,.985]],[[.52,.015],[.53,.5],[.015,.94]],[[.985,.94],[.5,.965],[.015,.92]],[[.985,.92],[.5,.955],[.1,.015]],[[.1,.985],[.93,.55],[.55,.015]]];
+ const el=$('#pp'),tr=$('#ppt');let P=[],key='';
+ const build=g=>{const k=g.W+'x'+g.H;if(k===key)return;key=k;P=[];WP.forEach((r,i)=>r.forEach(f=>P.push([G[i][0]*g.SX+f[0]*g.W,G[i][1]*g.SY+f[1]*g.H])))};
+ const cr=(k,u)=>{const n=P.length,p0=P[(k-1+n)%n],p1=P[k%n],p2=P[(k+1)%n],p3=P[(k+2)%n],u2=u*u,u3=u2*u;
+  return[0,1].map(j=>.5*((2*p1[j])+(-p0[j]+p2[j])*u+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*u2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*u3))};
+ const atG=g=>{const n=P.length;g=((g%n)+n)%n;const k=Math.floor(g);return cr(k,g-k)};
+ let gS=null;
+ return{step(st,time){if(!st)return;const geo=LOOP.geo();build(geo);const s=st.s;let g;
+  if(s.dwell)g=s.i*3+(s.loc<.5?s.loc*2:1+(s.loc-.5)*2);else g=s.i*3+2+s.t;
+  if(gS==null||Math.abs(g-gS)>6)gS=g;else{let d=g-gS;const n=P.length;if(d>n/2)d-=n;if(d<-n/2)d+=n;gS+=d*.2}
+  const p=atG(gS),a=atG(gS+.02),b=atG(gS-.02),ang=Math.atan2(a[1]-b[1],a[0]-b[0])*57.3,bob=Math.sin(time*2.1)*5;
+  el.style.transform=`translate(${p[0]}px,${p[1]+bob}px) rotate(${ang+Math.sin(time*1.6)*3}deg)`;
+  let d='';for(let k=0;k<=36;k++){const q=atG(gS-1.1+k*1.1/36);d+=(k?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)}tr.setAttribute('d',d)}}})();
+
 /* ================= main loop ================= */
 const JW=$('#jworld'),train=$('#train'),rail=$('#rail'),stns=$$('.stn'),tix=$('#tix'),jbar=$('#jbar'),jph=$('#jph'),jsk=jr.querySelector('.sk');let jIdx=-1,lastY=0,lastJX=null,lastPuff=0,autoOff=0,lastNow=0;
 const layStn=()=>{const gap=innerWidth*(innerWidth<760?1.1:.9);stns.forEach((s,i)=>s.style.left=(innerWidth*.75+i*gap)+'px');return gap};let stGap=layStn();addEventListener('resize',()=>{stGap=layStn()});
@@ -1413,7 +1441,7 @@ function frame(now){lenis&&lenis.raf(now);const t=now/1000,vh=innerHeight,vw=inn
   FW.step(t);
   PX.vis=vis($('#ftc'));PX.step();
   BD.step(dy);
-  if(st){const c=st.cur;navOn(c===1||c===2?'about':c===4?'work':c===7?'contact':null);TFX.step(st,t);$('.pola').style.opacity=st.s.i===0&&!st.s.dwell?clamp((st.s.t-.82)/.18):1;BGM.step(st,t)}
+  if(st){const c=st.cur;navOn(c===1||c===2?'about':c===4?'work':c===7?'contact':null);TFX.step(st,t);$('.pola').style.opacity=st.s.i===0&&!st.s.dwell?clamp((st.s.t-.82)/.18):1;PLANE.step(st,t)}
  }else if(v==='work')TV.step(t);
  else if(v==='room'&&MOT){drawMo(MOT,MOT.fn,MOT.c,t);const pr=$('#rprog');if(pr)pr.style.width=clamp(y/Math.max(1,document.documentElement.scrollHeight-vh))*100+'%'}
  cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(frame)}
