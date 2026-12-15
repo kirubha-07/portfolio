@@ -117,13 +117,18 @@ html.loop .mmap{display:grid}
 <div id="intro" aria-hidden="true"><canvas id="ic"></canvas><span id="icnt">000</span><button id="iskip" type="button">Skip intro</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="scr" aria-hidden="true"><span class="h" id="scrt"></span><small id="scrs"></small></div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Map of the loop" hidden>
+  <div class="mhd"><div><small>THE LOOP · 8 ROOMS · ONE WAY ROUND</small><h2>Where to?</h2></div><button class="mclose" id="mclose" type="button">Pull the cord again, or close ✕</button></div>
+  <div class="mgrid"><svg class="mpath" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 300 300"><path d="M50 50 H250 V250 H50 Z"/></svg><a class="mr" href="#home" data-i="0" style="grid-column:1;grid-row:1;--d:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg><small>01</small><b>Cover</b><em>The front page</em><i class="here">You are here</i></a><a class="mr" href="#about" data-i="1" style="grid-column:2;grid-row:1;--d:45ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/></svg><small>02</small><b>About</b><em>Runs on coffee</em><i class="here">You are here</i></a><a class="mr" href="#journey" data-i="2" style="grid-column:3;grid-row:1;--d:90ms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/></svg><small>03</small><b>The road so far</b><em>By train</em><i class="here">You are here</i></a><a class="mr" href="#skills" data-i="3" style="grid-column:3;grid-row:2;--d:135ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></svg><small>04</small><b>What I can do</b><em>Crate of skills</em><i class="here">You are here</i></a><a class="mr" href="#selected" data-i="4" style="grid-column:3;grid-row:3;--d:180ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8 21l4-11 4 11"/></svg><small>05</small><b>The giant wheel</b><em>Selected work</em><i class="here">You are here</i></a><a class="mr" href="#order" data-i="5" style="grid-column:2;grid-row:3;--d:225ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><small>06</small><b>The bill</b><em>Place an order</em><i class="here">You are here</i></a><a class="mr" href="#lead" data-i="6" style="grid-column:1;grid-row:3;--d:270ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l13-3 2 6-13 3z"/><path d="M7 13l1 4h4M18 9l3-1"/></svg><small>07</small><b>People</b><em>Security office</em><i class="here">You are here</i></a><a class="mr" href="#contact" data-i="7" style="grid-column:1;grid-row:2;--d:315ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l20-6-3 4-14 4z"/><path d="M9 12l-3 7h3l5-8M10 9L8 5h3l4 4"/></svg><small>08</small><b>Departures</b><em>Say hello</em><i class="here">You are here</i></a>
+   <div class="mmid"><a href="#work" class="mtv">All work on <b>KB TV</b> →</a><a href="mailto:kirubhakaran.s1007@gmail.com" class="mml">kirubhakaran.s1007@gmail.com</a></div></div>
+</div>
 <div id="dark" aria-hidden="true"></div><span class="darkhint">Lights off. Move around. Pull the cord again.</span>
 <nav>
   <a class="logo" href="#home">Kirubha<span>S</span></a>
-  <div class="route" id="route" role="navigation" aria-label="Rooms on the loop"><div class="rtrack"><i class="rln"></i><i class="rfl" id="rfl"></i><a href="#home" data-s="0" style="--x:0.0000" aria-label="Go to Cover"><i></i><small>Cover</small></a><a href="#about" data-s="1" style="--x:0.1429" aria-label="Go to About"><i></i><small>About</small></a><a href="#journey" data-s="2" style="--x:0.2857" aria-label="Go to Road"><i></i><small>Road</small></a><a href="#skills" data-s="3" style="--x:0.4286" aria-label="Go to Skills"><i></i><small>Skills</small></a><a href="#selected" data-s="4" style="--x:0.5714" aria-label="Go to Wheel"><i></i><small>Wheel</small></a><a href="#order" data-s="5" style="--x:0.7143" aria-label="Go to Bill"><i></i><small>Bill</small></a><a href="#lead" data-s="6" style="--x:0.8571" aria-label="Go to People"><i></i><small>People</small></a><a href="#contact" data-s="7" style="--x:1.0000" aria-label="Go to Contact"><i></i><small>Contact</small></a><span class="rtr" id="rtr" aria-hidden="true"></span></div><a class="rx" href="#work" data-nav="work">All work</a></div>
-  <div class="nr"><span>Coimbatore · <span data-clock>--:--</span> IST</span></div>
+  
+  <div class="nr"><span>Coimbatore · <span data-clock>--:--</span> IST</span><button class="nowat" id="nowat" type="button" aria-controls="menu" aria-expanded="false"><small>NOW AT · <b id="nwn">1/8</b></small><em id="nwt">COVER</em></button></div>
 </nav>
-<button class="lamp" id="lamp" type="button" aria-label="Pull the cord to switch the lights"><i></i><b></b></button>
+<button class="lamp" id="lamp" type="button" aria-controls="menu" aria-expanded="false" aria-label="Pull the lamp cord to open the map of rooms"><i></i><b></b></button>
 
 <!-- ================= HOME ================= -->
 <style>
@@ -939,8 +944,48 @@ html.loop .mmap{display:grid}
 .rx{font:800 13px/1 Archivo;font-stretch:72%;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;border-radius:7px;border:1px solid rgba(201,168,106,.55);color:#C9A86A;white-space:nowrap;transition:background .3s,color .3s}
 .rx:hover,.rx.on{background:#C9A86A;color:var(--ink)}
 .mmap{display:none!important}
-.route.away .rtrack{opacity:.45}.route.away .rtrack a.on i{background:#14100d;border-color:rgba(255,248,230,.32);transform:none}
 @media(max-width:760px){.route{padding:8px 8px 6px 14px;gap:9px}.rtrack{width:calc(100vw - 262px);min-width:110px}.rtrack a small{display:none;position:absolute;top:20px}.rtrack a.on small{display:block}.rtrack a:first-of-type.on small{left:0}.rtrack a:last-of-type.on small{right:0}.rx{padding:7px 7px;font-size:10px;letter-spacing:.04em}}
+
+.nowat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--paper);color:var(--ink);border:0;border-radius:5px;padding:6px 12px 6px 15px;cursor:pointer;position:relative;mix-blend-mode:normal;box-shadow:0 8px 20px -10px #000;text-align:left}
+.nowat::before{content:"";position:absolute;left:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#17110e}
+.nowat small{font:700 9px var(--mono);letter-spacing:.08em;color:var(--sg)}
+.nowat small b{font-weight:700}
+.nowat em{font:850 15px/1 Archivo;font-style:normal;font-stretch:72%;letter-spacing:.05em;text-transform:uppercase}
+.nr{mix-blend-mode:normal}
+.nr>span{mix-blend-mode:difference}
+.nr span{display:inline}
+.menu{position:fixed;inset:0;z-index:70;display:flex;flex-direction:column;padding:clamp(70px,9vh,96px) max(4vw,18px) 24px;background:radial-gradient(ellipse 60% 70% at calc(100% - 40px) 0%,rgba(255,214,140,.16),transparent 70%),rgba(12,8,6,.95);color:var(--paper);opacity:0;transition:opacity .45s}
+.menu[hidden]{display:none}
+.menu.on{opacity:1}
+.mhd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;max-width:980px;width:100%;margin:0 auto 18px}
+.mhd small{font:700 11px var(--mono);letter-spacing:.12em;color:var(--gd)}
+.mhd h2{margin:6px 0 0;font:italic 400 clamp(40px,5vw,72px)/1 Newsreader,serif}
+.mclose{background:none;border:1px solid rgba(255,248,230,.25);color:var(--sand);border-radius:6px;padding:9px 12px;font:600 13px inherit;cursor:pointer;white-space:nowrap}
+.mclose:hover{color:var(--paper);border-color:var(--paper)}
+.mgrid{position:relative;flex:1;min-height:0;max-width:980px;width:100%;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,26px)}
+.mpath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mpath path{fill:none;stroke:var(--gd);stroke-width:1.2;stroke-dasharray:3 4;vector-effect:non-scaling-stroke;opacity:.6}
+.mr{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:14px 16px;border-radius:12px;background:#1f1612;border:1px solid rgba(201,168,106,.25);color:var(--paper);text-decoration:none;opacity:0;transform:translateY(-18px);transition:opacity .4s var(--d),transform .5s cubic-bezier(.3,1.4,.5,1) var(--d),background .25s,border-color .25s;overflow:hidden}
+.menu.on .mr{opacity:1;transform:none}
+.mr svg{position:absolute;right:14px;top:14px;width:clamp(26px,3vw,40px);height:clamp(26px,3vw,40px);fill:none;stroke:var(--gd);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mr small{font:700 11px var(--mono);color:var(--gd)}
+.mr b{font:850 clamp(18px,2.2vw,30px)/1 Archivo;font-stretch:72%;text-transform:uppercase;letter-spacing:.02em}
+.mr em{font:italic 400 15px Newsreader,serif;color:var(--sand)}
+.mr:hover{background:#2b1e18;border-color:var(--gd)}
+.mr .here{position:absolute;left:14px;top:12px;font:700 9px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;background:var(--paper);color:var(--sg);padding:3px 6px;border-radius:3px;display:none}
+.mr.now{background:var(--sg);border-color:var(--paper)}
+.mr.now .here{display:block}
+.mr.now small,.mr.now em{color:#f3d9c4}
+.mr.now svg{stroke:var(--paper)}
+.mmid{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;z-index:1}
+.mtv{background:var(--gd);color:var(--ink);padding:12px 16px;border-radius:8px;font:800 16px Archivo;font-stretch:80%;text-decoration:none}
+.mtv b{font-weight:900}
+.mml{font-size:13px;color:var(--sand);word-break:break-all}
+body.menuon{overflow:hidden}
+body.menuon .lamp{z-index:75}
+body.menuon .lamp b{box-shadow:0 6px 40px 10px rgba(255,214,140,.7)}
+@media(max-width:760px){.nr>span{display:none}.nowat{padding:5px 10px 5px 13px}.nowat em{font-size:13px}.menu{padding:74px 14px 18px}.mhd{margin-bottom:12px}.mhd h2{font-size:38px}.mclose{font-size:0;padding:8px 10px}.mclose::after{content:"✕";font-size:15px}
+ .mgrid{gap:8px}.mr{padding:9px 9px;border-radius:10px}.mr b{font-size:15px}.mr em{display:none}.mr svg{width:22px;height:22px;right:8px;top:8px}.mr .here{left:8px;top:8px;font-size:7px;padding:2px 4px}.mtv{font-size:12px;padding:9px 8px}.mml{display:none}}
 </style>
 <main class="view pr" id="v-room" data-view="room"></main>
 
@@ -1060,7 +1105,15 @@ const watchN=root=>root.querySelectorAll('[data-n]').forEach(e=>cio.observe(e));
 const fortEl=$('#fort');new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)fortEl.classList.add('draw')}),{threshold:.2}).observe(fortEl);
 
 /* lamp */
-$('#lamp').addEventListener('click',()=>{const l=$('#lamp');l.classList.remove('pull');void l.offsetWidth;l.classList.add('pull');document.body.classList.toggle('dark')});
+/* the lamp cord opens the map of the loop */
+const MENU=(()=>{const m=$('#menu'),l=$('#lamp'),nw=$('#nowat');let open=false,last=null;
+ const set=v=>{if(v===open)return;open=v;l.classList.remove('pull');void l.offsetWidth;l.classList.add('pull');[l,nw].forEach(b=>b.setAttribute('aria-expanded',v));document.body.classList.toggle('menuon',v);
+  if(v){last=document.activeElement;m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')));setTimeout(()=>(m.querySelector('.mr.now')||m.querySelector('.mr')).focus({preventScroll:true}),350)}
+  else{m.classList.remove('on');setTimeout(()=>{if(!open)m.hidden=true},450);last&&last.focus&&last.focus({preventScroll:true})}};
+ l.addEventListener('click',()=>set(!open));nw.addEventListener('click',()=>set(!open));$('#mclose').addEventListener('click',()=>set(false));
+ m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>set(false),60);else if(e.target===m)set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&open)set(false)});
+ return{get open(){return open},set}})();
 const dk=$('#dark');
 /* cursor */
 const cur=$('#cur'),curt=$('#curt');let cx=-99,cy=-99,tx=-99,ty=-99;
@@ -1090,13 +1143,11 @@ async function scramble(title,sub,swap){const o=$('#scr'),t=$('#scrt');$('#scrs'
  await o.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:300,easing:'steps(6)',fill:'forwards'}).finished;
  const t0=performance.now();await new Promise(r=>{const f=now=>{const k=(now-t0)/620;t.textContent=[...title].map((c,j)=>c===' '?' ':k>j/title.length+.2?c:SCR[Math.random()*SCR.length|0]).join('');k<1.25?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
  swap();await sleep(80);await o.animate([{clipPath:'inset(0 0 0 0%)'},{clipPath:'inset(0 0 0 100%)'}],{duration:340,easing:'steps(5)',fill:'forwards'}).finished;o.animate([{clipPath:'inset(0 0 100% 0)'}],{duration:1,fill:'forwards'})}
-const navOn=k=>{const x=$('.rx');x&&x.classList.toggle('on',k==='work');const r=$('#route');r&&r.classList.toggle('away',!!(cur0&&cur0.v!=='home'))};
-/* the route line: eight stops on the loop, a little train that rides between them as you scroll */
-const RN=(()=>{const st=$$('#route .rtrack a'),fl=$('#rfl'),tr=$('#rtr');let shown=0,cur=-1;
- return{step(s){if(!s)return;let tf=s.dwell?s.i:s.i+ease(s.t);if(tf>7.5)tf-=8;
-  if(Math.abs(tf-shown)>3)shown=tf;else shown+=(tf-shown)*.3;
-  const d=shown,op=d>7?clamp(1-(d-7)*2.2):d<0?clamp(1+d*2.2):1;tr.style.left=(d/7*100)+'%';tr.style.opacity=op;fl.style.width=clamp(d/7)*100+'%';
-  const c=clamp(Math.round(d<0?0:d>7.25?0:d),0,7);if(c!==cur){cur=c;st.forEach((a,j)=>{a.classList.toggle('on',j===c);a.classList.toggle('p',j<c);a.setAttribute('aria-current',j===c?'location':'false')})}}}})();
+const navOn=k=>{RN.away(!!(cur0&&cur0.v!=='home'),cur0&&cur0.v==='room'?PROJ[cur0.i].n:'KB TV')};
+/* the "now at" ticket in the nav, and the current room on the map */
+const NAMES8=['Cover','About','Road so far','What I can do','Giant wheel','The bill','People','Departures'];
+const RN=(()=>{const n=$('#nwn'),t=$('#nwt'),rs=$$('#menu .mr');let cur=-1;
+ return{step(s){if(!s)return;const c=s.dwell?s.i:(s.t<.5?s.i:(s.i+1)%8);if(c===cur)return;cur=c;n.textContent=`${c+1}/8`;t.textContent=NAMES8[c];rs.forEach((r,j)=>{r.classList.toggle('now',j===c);r.setAttribute('aria-current',j===c?'location':'false')})},away(v,lab){if(v){n.textContent='OFF LOOP';t.textContent=lab||'KB TV';cur=-1;rs.forEach(r=>r.classList.remove('now'))}}}})();
 function show(r){views.forEach(v=>v.classList.toggle('on',v.dataset.view===(r.v==='room'?'room':r.v)));
  if(r.v==='room')renderRoom(r.i);else MOT=null;
  if(r.v==='home'){fitName();PX.layout()}
