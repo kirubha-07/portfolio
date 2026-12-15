@@ -392,7 +392,7 @@ html.loop .mmap{display:grid}
 @keyframes fwsw{0%{transform:translateY(14px);opacity:.3}}
 .fwbar{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#6b5442}.fwbar i{flex:1;max-width:200px;height:2px;background:rgba(11,11,11,.15);position:relative}.fwbar i b{position:absolute;left:0;top:0;bottom:0;background:var(--sg);width:0}
 @media(max-width:860px){.fw .sk{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:10px;padding-top:76px}.fwr{order:-1;margin:0;gap:8px;position:static}.fwr .h{font-size:40px}.fwr .sub,.fwbar{display:none}
- .wheelw{width:64vw;margin-top:6vh;align-self:start}.fwp p{display:none}.plat{font-size:12px;padding:4px 10px}.fwp{position:absolute;left:18px;right:18px;bottom:16px;padding:14px 16px}.fwp .stg{display:none}.fwp h3{font-size:36px;margin:6px 0 2px}.fwp p{font-size:16px;margin:0 0 8px}.fwp .ft b{font-size:30px}.plat{bottom:-15%}}
+ .wheelw{width:64vw;margin-top:6vh;align-self:start}.fwp p{display:none}.plat{font-size:12px;padding:4px 10px}.fwp{position:absolute;left:18px;right:18px;bottom:16px;padding:14px 16px}.fwp .stg{display:none}.fwp h3{font-size:36px;margin:6px 0 2px}.fwp p{font-size:16px;margin:0 0 8px}.fwp .ft b{font-size:30px}.plat{bottom:-26%}}
 /* the bill */
 .rc{background:var(--bean);overflow:hidden}
 .rcg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:6vw;align-items:start}
@@ -752,6 +752,8 @@ html.loop .mmap{display:grid}
 .nxt:hover .h{transform:translateX(3vw)}
 .nxt .se{font-size:clamp(20px,2vw,28px);opacity:.85}
 @media(max-width:760px){.prg{grid-template-columns:1fr}.prh{justify-content:flex-start;padding-top:130px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.pn,.pg3{grid-template-columns:1fr}.pn>div{border:0;border-bottom:1px solid var(--rl);margin:0}.stage{aspect-ratio:1/1}}
+
+@media (max-width:760px){.gon{--cw:52px}.gon .hg{height:5px}.gon .rf{height:5px;margin:0 6px}.gon .bx{padding:2px 3px 4px;border-width:1.5px;border-radius:6px 6px 11px 11px}.gon .wn{height:9px;margin-bottom:2px;background:repeating-linear-gradient(90deg,rgba(255,248,230,.75) 0 6px,transparent 6px 9px)}.gon b{font-size:8.5px}.gon.on .bx{transform:scale(1.08);outline-width:2px;outline-offset:2px}.gon .rd{width:5px;height:6px}.gon .rd::before{width:5px;height:5px;margin-left:-2.5px;top:-4px}}
 </style>
 <main class="view pr" id="v-room" data-view="room"></main>
 
@@ -1229,8 +1231,14 @@ const FW=(()=>{const sec=$('#selected'),wheel=$('#wheel'),cabs=$('#cabs'),ww=$('
   panel.innerHTML=`<div class="t"><span>NOW BOARDING · CABIN ${String(i+1).padStart(2,'0')}</span><span class="st2">${esc(p.stamp||p.status)}</span></div><h3 class="h">${esc(p.n)}</h3><p>${esc(p.pitch)}</p><div class="stg" style="background:${p.c.s}"><canvas aria-label="Animation of ${esc(p.n)}"></canvas></div><div class="ft"><div style="display:flex;align-items:baseline;gap:10px"><b>${esc(st[0]+st[1])}</b><small>${esc(st[2])}</small></div><span class="btn" style="min-height:42px">Ride it <em>→</em></span></div>`;
   panel.classList.remove('sw');void panel.offsetWidth;panel.classList.add('sw');o={cv:panel.querySelector('canvas'),w:0,h:0};
   gons.forEach((c,j)=>c.classList.toggle('on',j===i));$('#fwn').textContent=`Cabin ${i+1} of ${N}`};
- return{step(t){if(!vis(sec))return;const P=secP(sec).p,ti=clamp(Math.round(P*(N-1)),0,N-1),tg=ti*STEP,nw=performance.now()/1000,dt=Math.min(.05,nw-(fwT||nw));fwT=nw;if(rotC==null)rotC=tg;const df=tg-rotC;rotC+=Math.sign(df)*Math.min(Math.abs(df),Math.max(Math.abs(df)*3.2,12)*dt);const rot=rotC,dr=rot-lastRot;lastRot=rot;
-  if(Math.abs(tg-rotC)<.01){stl+=dt;if(stl>.25&&dk!==ti){dk=ti;gons.forEach((g,j)=>g.classList.toggle('dock',j===ti))}}else{stl=0;if(dk!==-1){dk=-1;gons.forEach(g=>g.classList.remove('dock'))}}
+ const ST2={dock:-1,df:0,f:0};
+ return{st:ST2,step(t){if(!vis(sec))return;const P=secP(sec).p,f=P*(N-1),nw=performance.now()/1000,dt=Math.min(.05,nw-(fwT||nw));fwT=nw;
+  /* each project owns a slice of scroll: the wheel rests at its stop for the first 55%, then turns to the next one */
+  const kf=Math.min(N-1,Math.floor(f)),u=f-kf,tu=clamp((u-.55)/.45),tg=(kf+tu*tu*(3-2*tu))*STEP;
+  if(rotC==null)rotC=tg;rotC+=(tg-rotC)*(1-Math.exp(-dt*10));if(Math.abs(tg-rotC)<.05)rotC=tg;const rot=rotC,dr=rot-lastRot;lastRot=rot;
+  ST2.df=ST2.f?Math.abs(f-ST2.f):0;ST2.f=f;
+  const ti=clamp(Math.round(rot/STEP),0,N-1),docked=tu===0&&Math.abs(rot-ti*STEP)<.6?ti:-1;
+  if(docked!==dk){dk=docked;ST2.dock=docked;gons.forEach((g,j)=>g.classList.toggle('dock',j===docked))}
   wg.setAttribute('transform',`rotate(${-rot})`);
   const W=ww.clientWidth,R=W*250/600,c=W/2;
   gons.forEach((el,i)=>{const th=(90+i*STEP-rot)*Math.PI/180,s=sw[i];s.v+=dr*.06;s.v=s.v*.9-s.a*.06;s.a=clamp(s.a+s.v,-25,25);el.style.transform=`translate(${c+R*Math.cos(th)}px,${c+R*Math.sin(th)}px) rotate(${s.a}deg)`});
@@ -1545,7 +1553,7 @@ const BG3=(()=>{const pans=LOOP.pans;
 const COA=(()=>{const p=LOOP.pans[4],R=Math.random;
  const rel=el=>{const pr=p.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=pr.width/p.clientWidth;return{x:(r.left-pr.left)/sc,y:(r.top-pr.top)/sc,w:r.width/sc,h:r.height/sc}};
  const gons=()=>[...document.querySelectorAll('.gon')];
- let dock=-1,rk=[],sp=[],sm=[],fl=[],lt=0,amb=0,q=[],wk=[],seq=null,ret=[],init=false;
+ let lastDone=null,dock=-1,rk=[],sp=[],sm=[],fl=[],lt=0,amb=0,q=[],wk=[],seq=null,ret=[],init=false;
  const SH=['#940400','#001D51','#806C79','#C9A86A','#26150D','#906E84','#4A3F4B','#6D001A'],SK=['#6b4a33','#8d6446','#c08a63','#4a3122','#a7774f'];
  const person=()=>({x:0,y:0,h:.85+R()*.3,sh:SH[R()*SH.length|0],sk:SK[R()*SK.length|0],ph:R()*6,hat:R()<.25});
  const cols=i=>{const c=PROJ[i].c;return[c.b,'#940400','#C9A86A','#E8A33D',c.b,'#6D001A']};
@@ -1555,6 +1563,10 @@ const COA=(()=>{const p=LOOP.pans[4],R=Math.random;
   for(let k=0;k<n;k++){const a=R()*6.283,v=(1.4+R()*3.4)*S,c=r.c[k%r.c.length];sp.push({x:r.tx,y:r.ty,px:r.tx,py:r.ty,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.006+R()*.008,c,cr:R()<.25})}
   for(let k=0;k<5;k++)sm.push({x:r.tx+(R()-.5)*40,y:r.ty+(R()-.5)*30,r:10+R()*16,l:1})};
  const walk=(o,pts,spd)=>{o.pts=pts;o.k=0;o.x=pts[0][0];o.y=pts[0][1];o.spd=spd};
+ const pathAt=(o,k)=>{const P=o.pts;let L=0;const seg=[];for(let j=1;j<P.length;j++){const l=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]);seg.push(l);L+=l}let d=k*L;for(let j=0;j<seg.length;j++){if(d<=seg[j]||j===seg.length-1){const r=seg[j]?Math.min(1,d/seg[j]):1;o.x=lerp(P[j][0],P[j+1][0],r);o.y=lerp(P[j][1],P[j+1][1],r);return}d-=seg[j]}};
+ /* the wheel left before boarding was done (a fast jump): the rider who already got close steps in, anyone further back returns to the queue */
+ const finish=(sq,G,sc,s0,pr,py,rightFoot)=>{if(sq.inDone)return;if(sq.out&&!sq.outGone){const o=sq.out;walk(o,[[o.x,o.y],...(o.y<G-1?[[o.x-30*s0,o.y],[o.x-60*s0,G]]:[]),[o.x-400*s0,G]],90*s0);wk.push(o)}
+  if(sq.p){const pp=sq.p,k=clamp((sq.bp-(sq.had?.28:0))/(1-(sq.had?.28:0)));if(k>.6)sq.cab.classList.add('rid');else{walk(pp,[[pp.x,pp.y],...(pp.y<G-1?[[pr,py],[rightFoot,G]]:[]),[rightFoot+16*sc,G]],90*s0);ret.push(pp)}}else if(sq.had&&!sq.out){}};
  const adv=(o,dt)=>{if(!o.pts||o.k>=o.pts.length-1)return true;let d=o.spd*dt;while(d>0&&o.k<o.pts.length-1){const[tx,ty]=o.pts[o.k+1],dx=tx-o.x,dy=ty-o.y,L=Math.hypot(dx,dy);if(L<=d){o.x=tx;o.y=ty;o.k++;d-=L}else{o.x+=dx/L*d;o.y+=dy/L*d;d=0}}return o.k>=o.pts.length-1};
  const draw=(x,W,H,time)=>{const ww=$('#wheelw');if(!ww)return;const b=rel(ww),fp=$('#fwp'),cr=fp&&W>860?rel(fp):null,G=b.y+b.w*1.1,s0=clamp(b.w/560,.6,1.3),sc=s0*1.45,gs=gons();if(!gs.length)return;
   const dt=Math.min(.05,time-(lt||time));lt=time;const k60=dt*60;
@@ -1563,9 +1575,9 @@ const COA=(()=>{const p=LOOP.pans[4],R=Math.random;
   const g0=gs[0],gh=g0.offsetHeight,gw=g0.offsetWidth,bxh=g0.querySelector('.bx').offsetHeight,cx=b.x+b.w/2,rr=b.w*250/600,py=b.y+b.w/2+rr+gh+bxh*.11+2,pl=cx-gw*.95,pr=cx+gw*.95,ph=Math.max(6,G-py),nSt=Math.max(2,Math.round(ph/(7*s0))),stw=8*s0,stH=ph/nSt;
   const sx=k=>k,rightFoot=pr+nSt*stw,leftFoot=pl-nSt*stw;
   /* docked cabin, as decided by the wheel itself */
-  const d=gs.findIndex(g=>g.classList.contains('dock'));
-  if(d!==dock){if(seq&&seq.p&&!seq.inDone){const pp=seq.p;walk(pp,[[pp.x,pp.y],...(pp.y<G-1?[[pr,py],[rightFoot,G]]:[]),[rightFoot+16*sc,G]],80*s0);ret.push(pp)}seq=null;
-   if(d>=0){launch(d,b,cr,G,true,0);launch(d,b,cr,G,true,.35);launch(d,b,cr,G,false,.7);seq={i:d,cab:gs[d],t:0,had:gs[d].classList.contains('rid'),out:null,p:null,inDone:false}}dock=d}
+  const d=FW.st.dock;
+  if(d!==dock){if(seq){finish(seq,G,sc,s0,pr,py,rightFoot);if(seq.inDone)lastDone={i:seq.i,t:time}}seq=null;
+   if(d>=0&&!(lastDone&&lastDone.i===d&&time-lastDone.t<4)){launch(d,b,cr,G,true,0);launch(d,b,cr,G,true,.35);launch(d,b,cr,G,false,.7);seq={i:d,cab:gs[d],bp:0,had:gs[d].classList.contains('rid'),out:null,p:null,inDone:false}}dock=d}
   if((amb+=dt)>2.8){amb=0;launch(Math.max(0,dock),b,cr,G,R()<.4)}
   /* sky */
   for(const s of sm){s.r+=.25*k60;s.l-=.006*k60;s.y-=.12*k60;x.fillStyle=`rgba(120,110,100,${Math.max(0,s.l)*.12})`;x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}sm=sm.filter(s=>s.l>0);
@@ -1585,16 +1597,16 @@ const COA=(()=>{const p=LOOP.pans[4],R=Math.random;
    x.fillStyle=pp.sk;x.beginPath();x.arc(0,-28.5,4.3,0,6.28);x.fill();x.fillStyle='#1a120c';x.beginPath();x.arc(0,-29.8,4.4,Math.PI*1.05,Math.PI*1.95);x.fill();
    if(pp.hat){x.fillStyle='#C9A86A';x.fillRect(-5,-34,10,2.4);x.fillRect(-3,-37,6,3)}x.restore();x.globalAlpha=1};
   /* the queue stands by the right-hand steps */
-  const qx0=rightFoot+16*sc;while(q.length<5)q.push({...person(),x:qx0+q.length*22*sc+(init?120*sc:0),y:G});q.forEach((pp,k)=>{pp.tx=qx0+k*22*sc});
-  for(const pp of q){const dd=pp.tx-pp.x;pp.x+=clamp(dd,-.8*k60,.8*k60);fig(pp,pp.x,G,Math.abs(dd)>.5)}
+  const qx0=Math.max(rightFoot+16*sc,cx+b.w*.33);while(q.length<5)q.push({...person(),x:qx0+q.length*22*sc+40*sc,y:G});q.forEach((pp,k)=>{pp.tx=qx0+k*22*sc});
+  for(const pp of q){const dd=pp.tx-pp.x;pp.x+=clamp(dd,-1.4*k60,1.4*k60);fig(pp,pp.x,G,Math.abs(dd)>.5)}
   for(const pp of ret){if(adv(pp,dt)){pp.done=1;q.unshift(pp)}else fig(pp,pp.x,pp.y,true)}ret=ret.filter(pp=>!pp.done);
-  /* boarding happens only while the cabin is stopped at the platform */
-  if(seq){seq.t+=dt;const c=seq.cab;
-   if(seq.had&&!seq.out&&seq.t>.35){c.classList.remove('rid');seq.out={...person()};walk(seq.out,[[cx,py],[pl,py],[leftFoot,G],[leftFoot-W*.3,G]],75*s0)}
-   if(!seq.p&&seq.t>(seq.had?1.2:.4)&&q.length){seq.p=q.shift();walk(seq.p,[[seq.p.x,G],[rightFoot,G],[pr,py],[cx,py]],75*s0)}
-   if(seq.p&&!seq.inDone){if(adv(seq.p,dt)){seq.inDone=true;c.classList.add('rid')}else fig(seq.p,seq.p.x,seq.p.y,true)}}
-  for(const o of wk){if(adv(o,dt))o.gone=1;else fig(o,o.x,o.y,true,o.k>=2?clamp(1-Math.abs(o.x-leftFoot)/(W*.3),0,1):1)}wk=wk.filter(o=>!o.gone);
-  if(seq&&seq.out&&!seq.outMoved){wk.push(seq.out);seq.outMoved=true}};
+  /* boarding is driven by your scroll (and finishes by itself if you stop): it only ever plays forward */
+  if(seq&&!seq.inDone){const c=seq.cab;seq.bp=Math.min(1,seq.bp+dt/2.6+FW.st.df*2.4);const bp=seq.bp,e0=seq.had?.28:0;
+   if(seq.had&&!seq.outGone){if(!seq.out){c.classList.remove('rid');seq.out={...person(),pts:[[cx,py],[pl,py],[leftFoot,G]]}}
+    const o=seq.out,k=clamp(bp/.42);pathAt(o,k);fig(o,o.x,o.y,true);if(k>=1){seq.outGone=true;walk(o,[[leftFoot,G],[leftFoot-W*.3,G]],75*s0);wk.push(o)}}
+   if(bp>e0){if(!seq.p&&q.length){const pp=q.shift();pp.pts=[[pp.x,G],[rightFoot,G],[pr,py],[cx,py]];seq.p=pp}
+    if(seq.p){const pp=seq.p,k=clamp((bp-e0)/(1-e0));pathAt(pp,k);if(k>=1){seq.inDone=true;c.classList.add('rid')}else fig(pp,pp.x,pp.y,true)}}}
+  for(const o of wk){if(adv(o,dt))o.gone=1;else fig(o,o.x,o.y,true,clamp(1-Math.abs(o.x-leftFoot)/(W*.3),0,1))}wk=wk.filter(o=>!o.gone)};
  return{step(bx,W,H,time){bx.clearRect(0,0,W,H);draw(bx,W,H,time)}}})();
 
 /* ================= main loop ================= */
