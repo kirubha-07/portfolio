@@ -117,18 +117,13 @@ html.loop .mmap{display:grid}
 <div id="intro" aria-hidden="true"><canvas id="ic"></canvas><span id="icnt">000</span><button id="iskip" type="button">Skip intro</button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="scr" aria-hidden="true"><span class="h" id="scrt"></span><small id="scrs"></small></div>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Map of the loop" hidden>
-  <div class="mhd"><div><small>THE LOOP · 8 ROOMS · ONE WAY ROUND</small><h2>Where to?</h2></div><button class="mclose" id="mclose" type="button">Pull the cord again, or close ✕</button></div>
-  <div class="mgrid"><svg class="mpath" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 300 300"><path d="M50 50 H250 V250 H50 Z"/></svg><a class="mr" href="#home" data-i="0" style="grid-column:1;grid-row:1;--d:0ms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg><small>01</small><b>Cover</b><em>The front page</em><i class="here">You are here</i></a><a class="mr" href="#about" data-i="1" style="grid-column:2;grid-row:1;--d:45ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/></svg><small>02</small><b>About</b><em>Runs on coffee</em><i class="here">You are here</i></a><a class="mr" href="#journey" data-i="2" style="grid-column:3;grid-row:1;--d:90ms"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/></svg><small>03</small><b>The road so far</b><em>By train</em><i class="here">You are here</i></a><a class="mr" href="#skills" data-i="3" style="grid-column:3;grid-row:2;--d:135ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/></svg><small>04</small><b>What I can do</b><em>Crate of skills</em><i class="here">You are here</i></a><a class="mr" href="#selected" data-i="4" style="grid-column:3;grid-row:3;--d:180ms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8 21l4-11 4 11"/></svg><small>05</small><b>The giant wheel</b><em>Selected work</em><i class="here">You are here</i></a><a class="mr" href="#order" data-i="5" style="grid-column:2;grid-row:3;--d:225ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg><small>06</small><b>The bill</b><em>Place an order</em><i class="here">You are here</i></a><a class="mr" href="#lead" data-i="6" style="grid-column:1;grid-row:3;--d:270ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l13-3 2 6-13 3z"/><path d="M7 13l1 4h4M18 9l3-1"/></svg><small>07</small><b>People</b><em>Security office</em><i class="here">You are here</i></a><a class="mr" href="#contact" data-i="7" style="grid-column:1;grid-row:2;--d:315ms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13l20-6-3 4-14 4z"/><path d="M9 12l-3 7h3l5-8M10 9L8 5h3l4 4"/></svg><small>08</small><b>Departures</b><em>Say hello</em><i class="here">You are here</i></a>
-   <div class="mmid"><a href="#work" class="mtv">All work on <b>KB TV</b> →</a><a href="mailto:kirubhakaran.s1007@gmail.com" class="mml">kirubhakaran.s1007@gmail.com</a></div></div>
-</div>
-<div id="dark" aria-hidden="true"></div><span class="darkhint">Lights off. Move around. Pull the cord again.</span>
+<div id="vx" aria-hidden="true"><canvas></canvas><b class="vxl"></b><span class="vxo"></span></div><div id="dark" aria-hidden="true"></div><span class="darkhint">Lights off. Move around. Pull the cord again.</span>
 <nav>
   <a class="logo" href="#home">Kirubha<span>S</span></a>
   
-  <div class="nr"><span>Coimbatore · <span data-clock>--:--</span> IST</span><button class="nowat" id="nowat" type="button" aria-controls="menu" aria-expanded="false"><small>NOW AT · <b id="nwn">1/8</b></small><em id="nwt">COVER</em></button></div>
+  <div class="nr"><span>Coimbatore · <span data-clock>--:--</span> IST</span><div class="noww"><button class="nowat" id="nowat" type="button" aria-controls="stub" aria-expanded="false"><small id="nws">NOW AT · <b id="nwn">1/8</b></small><em id="nwt">COVER</em></button><div class="stub" id="stub" role="navigation" aria-label="Stops" hidden><a href="#home" data-s="0"><small>01</small>Cover</a><a href="#about" data-s="1"><small>02</small>About</a><a href="#journey" data-s="2"><small>03</small>Road so far</a><a href="#skills" data-s="3"><small>04</small>What I can do</a><a href="#selected" data-s="4"><small>05</small>Giant wheel</a><a href="#order" data-s="5"><small>06</small>The bill</a><a href="#lead" data-s="6"><small>07</small>People</a><a href="#contact" data-s="7"><small>08</small>Departures</a><a href="#work" class="stv" data-s="tv"><small>TV</small>KB TV · all work</a></div></div></div>
 </nav>
-<button class="lamp" id="lamp" type="button" aria-controls="menu" aria-expanded="false" aria-label="Pull the lamp cord to open the map of rooms"><i></i><b></b></button>
+<button class="lamp" id="lamp" type="button" aria-label="Pull the cord to switch the lights"><i></i><b></b></button>
 
 <!-- ================= HOME ================= -->
 <style>
@@ -693,7 +688,7 @@ html.loop .mmap{display:grid}
 @media(max-width:900px){.side{flex-wrap:wrap;gap:12px 22px;align-items:center}.side .grill,.side>.kl{display:none}.ants{left:50%}.rod{height:130px}.rod i:nth-child(1){height:48px}.rod i:nth-child(2){height:42px}.rod i:nth-child(3){height:38px}.dial{width:84px}}
 </style>
 <main class="view wk" id="v-work" data-view="work">
-  <header class="wkh"><div><div class="lbl" style="margin-bottom:14px">Every project</div><h1 class="h">Work<sup>08</sup></h1></div><p>Eight channels. Grab the remote.</p></header>
+  <header class="wkh"><div><div class="lbl" style="margin-bottom:14px">Every project</div><h1 class="h">Work<sup>08</sup></h1></div><div class="wkr"><a class="wkb" href="#selected">⏻ Switch off · back to the wheel</a><p>Eight channels. Grab the remote. Press <b>Watch</b> to go inside the screen.</p></div></header>
   <section class="tvz">
     <div>
       <div class="tv">
@@ -986,6 +981,40 @@ body.menuon .lamp{z-index:75}
 body.menuon .lamp b{box-shadow:0 6px 40px 10px rgba(255,214,140,.7)}
 @media(max-width:760px){.nr>span{display:none}.nowat{padding:5px 10px 5px 13px}.nowat em{font-size:13px}.menu{padding:74px 14px 18px}.mhd{margin-bottom:12px}.mhd h2{font-size:38px}.mclose{font-size:0;padding:8px 10px}.mclose::after{content:"✕";font-size:15px}
  .mgrid{gap:8px}.mr{padding:9px 9px;border-radius:10px}.mr b{font-size:15px}.mr em{display:none}.mr svg{width:22px;height:22px;right:8px;top:8px}.mr .here{left:8px;top:8px;font-size:7px;padding:2px 4px}.mtv{font-size:12px;padding:9px 8px}.mml{display:none}}
+
+.noww{position:relative}
+.stub{position:absolute;right:0;top:calc(100% + 8px);z-index:65;width:230px;background:var(--paper);color:var(--ink);border-radius:6px;padding:8px 0 6px;box-shadow:0 20px 40px -16px #000;transform-origin:top right;animation:stubIn .3s cubic-bezier(.3,1.5,.5,1)}
+.stub[hidden]{display:none}
+.stub::before{content:"";position:absolute;left:10px;right:10px;top:-5px;height:10px;background:radial-gradient(circle,#17110e 3px,transparent 3.5px) 0 0/12px 10px repeat-x}
+@keyframes stubIn{from{transform:translateY(-8px) scale(.96);opacity:0}}
+.stub a{display:flex;align-items:baseline;gap:10px;padding:7px 16px;font:800 15px/1.1 Archivo;font-stretch:76%;text-transform:uppercase;letter-spacing:.03em;color:var(--ink);text-decoration:none}
+.stub a small{font:700 10px var(--mono);color:#8a6a50;min-width:18px}
+.stub a:hover{background:#efe3c8}
+.stub a.now{color:var(--sg)}
+.stub a.now::after{content:"● here";margin-left:auto;font:700 9px var(--mono);color:var(--sg)}
+.stub .stv{border-top:2px dashed #c9b99a;margin-top:6px;padding-top:10px}
+.stub .stv small{color:var(--sg)}
+.wkr{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.wkb{font:700 13px var(--mono);letter-spacing:.06em;color:var(--gd);border:1px solid rgba(201,168,106,.5);border-radius:6px;padding:9px 12px;text-decoration:none}
+.wkb:hover{background:var(--gd);color:var(--ink)}
+.hub{position:absolute;left:0;top:0;z-index:3;width:var(--hs);height:var(--hs);margin:calc(var(--hs)/-2) 0 0 calc(var(--hs)/-2);border-radius:50%;border:3px solid var(--paper);background:radial-gradient(circle at 40% 35%,#c4150e,var(--sg) 55%,#5c0200);box-shadow:0 0 0 6px rgba(148,4,0,.25),0 10px 24px -8px #000;cursor:pointer;padding:0}
+.hub::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--sg);animation:hubp 2s ease-out infinite}
+.hub i{position:absolute;left:50%;top:50%;width:34%;height:34%;margin:-17% 0 0 -17%;border-radius:50%;border:3px solid var(--paper);border-top-color:transparent}
+.hub i::after{content:"";position:absolute;left:50%;top:-30%;width:3px;height:55%;margin-left:-1.5px;background:var(--paper);border-radius:2px}
+.hub span{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--paper);font:700 10px var(--mono);letter-spacing:.08em;padding:4px 8px;border-radius:4px}
+.hub:hover{box-shadow:0 0 0 10px rgba(148,4,0,.3),0 0 30px rgba(232,100,61,.6)}
+@keyframes hubp{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+#vx{position:fixed;inset:0;z-index:95;display:none;pointer-events:none;background:#050403;overflow:hidden}
+#vx canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:0}
+#vx .vxl{position:absolute;left:0;right:0;top:50%;height:100%;margin-top:-50vh;background:#e9f4ff;box-shadow:0 0 40px 10px rgba(220,240,255,.8);transform:scaleY(0);opacity:0}
+#vx .vxo{position:absolute;right:max(4vw,18px);top:90px;font:700 clamp(22px,3vw,40px) var(--mono);color:#7CFF9B;text-shadow:0 0 10px rgba(124,255,155,.8);opacity:0;letter-spacing:.06em}
+.chbug{position:fixed;right:max(4vw,18px);bottom:18px;z-index:50;display:flex;align-items:center;gap:8px;background:rgba(5,4,3,.72);color:#e9f4ff;font:700 12px var(--mono);letter-spacing:.08em;padding:7px 11px;border-radius:5px;backdrop-filter:blur(8px)}
+.chbug i{width:8px;height:8px;border-radius:50%;background:#ff3b2f;animation:blink 1s steps(2) infinite}
+.chnav{display:flex;align-items:center;gap:8px}
+.chnav a{border:1px solid currentColor;border-radius:5px;padding:5px 9px;font:700 12px var(--mono);text-decoration:none;color:inherit}
+.chnav a:hover{background:var(--rt);color:var(--rb)}
+.fwp .stg{display:none}
+@media(max-width:760px){.prh .tp{padding-right:30px;flex-wrap:wrap;gap:8px}.stub{width:210px}.wkr{align-items:flex-start}.hub span{font-size:9px}.chbug{bottom:14px;font-size:10px}}
 </style>
 <main class="view pr" id="v-room" data-view="room"></main>
 
@@ -1105,15 +1134,7 @@ const watchN=root=>root.querySelectorAll('[data-n]').forEach(e=>cio.observe(e));
 const fortEl=$('#fort');new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)fortEl.classList.add('draw')}),{threshold:.2}).observe(fortEl);
 
 /* lamp */
-/* the lamp cord opens the map of the loop */
-const MENU=(()=>{const m=$('#menu'),l=$('#lamp'),nw=$('#nowat');let open=false,last=null;
- const set=v=>{if(v===open)return;open=v;l.classList.remove('pull');void l.offsetWidth;l.classList.add('pull');[l,nw].forEach(b=>b.setAttribute('aria-expanded',v));document.body.classList.toggle('menuon',v);
-  if(v){last=document.activeElement;m.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('on')));setTimeout(()=>(m.querySelector('.mr.now')||m.querySelector('.mr')).focus({preventScroll:true}),350)}
-  else{m.classList.remove('on');setTimeout(()=>{if(!open)m.hidden=true},450);last&&last.focus&&last.focus({preventScroll:true})}};
- l.addEventListener('click',()=>set(!open));nw.addEventListener('click',()=>set(!open));$('#mclose').addEventListener('click',()=>set(false));
- m.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>set(false),60);else if(e.target===m)set(false)});
- addEventListener('keydown',e=>{if(e.key==='Escape'&&open)set(false)});
- return{get open(){return open},set}})();
+$('#lamp').addEventListener('click',()=>{const l=$('#lamp');l.classList.remove('pull');void l.offsetWidth;l.classList.add('pull');document.body.classList.toggle('dark')});
 const dk=$('#dark');
 /* cursor */
 const cur=$('#cur'),curt=$('#curt');let cx=-99,cy=-99,tx=-99,ty=-99;
@@ -1127,9 +1148,9 @@ function flipNext(){ri++;if(reduce||!pgF.animate){pgF.innerHTML=lab(ri);pgB.inne
  pgF.animate([{transform:'rotateX(0)',opacity:1},{transform:'rotateX(-104deg)',opacity:.2}],{duration:600,easing:'cubic-bezier(.55,0,.8,.4)'}).onfinish=()=>{pgF.innerHTML=lab(ri);pgB.innerHTML=lab(ri+1)}}
 
 /* ================= router + transitions ================= */
-const views=$$('.view');let cur0=null,busy=false,MOT=null;
+const views=$$('.view');let cur0=null,busy=false,MOT=null,NAVFX=null;const RET={cab:null};
 const HOME=['home','about','journey','skills','selected','order','lead','contact'];
-const parse=()=>{const h=(location.hash||'#home').slice(1)||'home';if(h==='work')return{v:'work'};const i=PROJ.findIndex(q=>q.k===h);if(i>=0)return{v:'room',i};return{v:'home',sec:HOME.includes(h)?h:'home'}};
+const parse=()=>{const h=(location.hash||'#home').slice(1)||'home';if(h==='work'||h.startsWith('work/')){const i=PROJ.findIndex(q=>q.k===h.slice(5));return{v:'work',ch:i>=0?i:null}}const i=PROJ.findIndex(q=>q.k===h);if(i>=0)return{v:'room',i};return{v:'home',sec:HOME.includes(h)?h:'home'}};
 const scrollToSec=(sec,instant)=>{const el=sec==='home'?null:$('#'+sec);const y=el?el.getBoundingClientRect().top+scrollY:0;lenis?lenis.scrollTo(y,{immediate:!!instant,duration:1.5}):scrollTo({top:y,behavior:instant||reduce?'auto':'smooth'})};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fx=$('#fx'),fxx=fx.getContext('2d');
@@ -1143,26 +1164,59 @@ async function scramble(title,sub,swap){const o=$('#scr'),t=$('#scrt');$('#scrs'
  await o.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)'}],{duration:300,easing:'steps(6)',fill:'forwards'}).finished;
  const t0=performance.now();await new Promise(r=>{const f=now=>{const k=(now-t0)/620;t.textContent=[...title].map((c,j)=>c===' '?' ':k>j/title.length+.2?c:SCR[Math.random()*SCR.length|0]).join('');k<1.25?requestAnimationFrame(f):r()};requestAnimationFrame(f)});
  swap();await sleep(80);await o.animate([{clipPath:'inset(0 0 0 0%)'},{clipPath:'inset(0 0 0 100%)'}],{duration:340,easing:'steps(5)',fill:'forwards'}).finished;o.animate([{clipPath:'inset(0 0 100% 0)'}],{duration:1,fill:'forwards'})}
-const navOn=k=>{RN.away(!!(cur0&&cur0.v!=='home'),cur0&&cur0.v==='room'?PROJ[cur0.i].n:'KB TV')};
+const navOn=k=>{if(cur0&&cur0.v!=='home')RN.away(true,cur0.v,cur0.i)};
 /* the "now at" ticket in the nav, and the current room on the map */
 const NAMES8=['Cover','About','Road so far','What I can do','Giant wheel','The bill','People','Departures'];
-const RN=(()=>{const n=$('#nwn'),t=$('#nwt'),rs=$$('#menu .mr');let cur=-1;
- return{step(s){if(!s)return;const c=s.dwell?s.i:(s.t<.5?s.i:(s.i+1)%8);if(c===cur)return;cur=c;n.textContent=`${c+1}/8`;t.textContent=NAMES8[c];rs.forEach((r,j)=>{r.classList.toggle('now',j===c);r.setAttribute('aria-current',j===c?'location':'false')})},away(v,lab){if(v){n.textContent='OFF LOOP';t.textContent=lab||'KB TV';cur=-1;rs.forEach(r=>r.classList.remove('now'))}}}})();
+const RN=(()=>{const n=$('#nwn'),t=$('#nwt'),sm=$('#nws'),btn=$('#nowat'),stub=$('#stub'),stops=$$('#stub a');let cur=-1;
+ const mark=k=>stops.forEach(a=>a.classList.toggle('now',a.dataset.s===String(k)));
+ const open=v=>{stub.hidden=!v;btn.setAttribute('aria-expanded',v)};
+ btn.addEventListener('click',e=>{e.stopPropagation();open(stub.hidden)});stub.addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>open(false),40)});
+ document.addEventListener('click',e=>{if(!stub.hidden&&!e.target.closest('.noww'))open(false)});addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+ return{step(s){if(!s)return;const c=s.dwell?s.i:(s.t<.5?s.i:(s.i+1)%8);if(c===cur)return;cur=c;sm.innerHTML=`NOW AT · <b>${c+1}/8</b>`;t.textContent=NAMES8[c];mark(c)},
+  away(v,mode,i){if(!v)return;cur=-1;if(mode==='room'){sm.innerHTML=`ON AIR · <b>CH ${String(i+1).padStart(2,'0')}</b>`;t.textContent=PROJ[i].n;mark(-1)}else{sm.innerHTML='OFF THE LOOP';t.textContent='KB TV';mark('tv')}}}})();
 function show(r){views.forEach(v=>v.classList.toggle('on',v.dataset.view===(r.v==='room'?'room':r.v)));
  if(r.v==='room')renderRoom(r.i);else MOT=null;
  if(r.v==='home'){fitName();PX.layout()}
- TV.on(r.v==='work');lenis&&lenis.resize&&lenis.resize();
- if(r.v==='home'){LOOP.on(true);LOOP.go(r.sec||'home',true)}else{LOOP.on(false);TFX.clear();lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0)}
+ if(r.v==='work'&&r.ch!=null)TV.set(r.ch);TV.on(r.v==='work');lenis&&lenis.resize&&lenis.resize();
+ if(r.v==='home'){LOOP.on(true);LOOP.go(r.sec||'home',true);if(RET.cab!=null&&r.sec==='selected')LOOP.seek(4,Math.min(1,(RET.cab+.2)/7),true);RET.cab=null}else{LOOP.on(false);TFX.clear();lenis?lenis.scrollTo(0,{immediate:true}):scrollTo(0,0)}
  cur0=r;navOn(r.v==='work'?'work':null)}
-async function route(first){const r=parse();
- if(cur0&&cur0.v===r.v&&(r.v!=='room'||cur0.i===r.i)){if(r.v==='home')LOOP.go(r.sec);return}
- if(busy)return;busy=true;
+async function route(first){const r=parse(),fx=NAVFX;NAVFX=null;
+ if(cur0&&cur0.v===r.v&&(r.v!=='room'||cur0.i===r.i)){if(r.v==='home')LOOP.go(r.sec);if(r.v==='work'&&r.ch!=null)TV.set(r.ch,true);return}
+ if(busy)return;busy=true;const from=cur0?cur0.v:null;
  try{if(first||reduce)show(r);
-  else if(r.v==='room'&&cur0&&cur0.v!=='room')await pixel(PROJ[r.i].c.b,()=>show(r));
-  else if(r.v==='room')await scramble(PROJ[r.i].n.toUpperCase(),`${r.i+1} of 8`,()=>show(r));
-  else if(r.v==='work')await scramble('WORK','every project',()=>show(r));
+  else if(r.v==='work'&&from==='home')await crtOn(r.ch!=null?r.ch:TV.ch,fx&&fx.rect,()=>show(r));
+  else if(r.v==='work'&&from==='room')await zoomOut(PROJ[cur0.i],()=>show(r));
+  else if(r.v==='room'&&from==='work')await zoomIn(PROJ[r.i],r.i,()=>show(r));
+  else if(r.v==='room'&&from==='room')await chSwitch(r.i,()=>show(r));
+  else if(r.v==='home'&&from==='work'){RET.cab=TV.ch;await crtOff(()=>show(r))}
+  else if(r.v==='room')await pixel(PROJ[r.i].c.b,()=>show(r));
   else await scramble('KIRUBHA','kirubhakaran s',()=>show(r))}
  finally{busy=false}}
+/* ---- work flow transitions: hub → TV switches on, Watch → zoom into the screen, back → zoom out, off → back to the wheel ---- */
+const VX=$('#vx'),vxc=VX.querySelector('canvas'),vxx=vxc.getContext('2d'),vxl=VX.querySelector('.vxl'),vxo=VX.querySelector('.vxo');vxc.width=160;vxc.height=96;
+let vxN=false;const vxImg=vxx.createImageData(160,96);
+const vxNoise=on=>{vxN=on;if(!on)return;const f=()=>{if(!vxN)return;const d=vxImg.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}vxx.putImageData(vxImg,0,0);requestAnimationFrame(f)};f()};
+const vxReset=()=>{VX.getAnimations({subtree:true}).forEach(a=>a.cancel());VX.style.cssText='';VX.style.display='block';vxc.style.opacity=0;vxl.style.opacity=0;vxo.style.opacity=0;vxo.textContent=''};
+const vxEnd=async(ms=420)=>{await VX.animate([{opacity:1},{opacity:0}],{duration:ms,easing:'ease-out',fill:'forwards'}).finished;vxNoise(false);VX.getAnimations({subtree:true}).forEach(a=>a.cancel());VX.style.cssText=''};
+const chTag=i=>`CH ${String(i+1).padStart(2,'0')}`;
+async function crtOn(ch,rect,swap){vxReset();const cx=rect?rect.left+rect.width/2:innerWidth/2,cy=rect?rect.top+rect.height/2:innerHeight/2;
+ await VX.animate([{clipPath:`circle(0px at ${cx}px ${cy}px)`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${cx}px ${cy}px)`}],{duration:rect?520:300,easing:'cubic-bezier(.6,0,.4,1)',fill:'forwards'}).finished;
+ await sleep(120);vxl.style.opacity=1;await vxl.animate([{transform:'scale(0,.004)'},{transform:'scale(1,.004)'}],{duration:220,easing:'ease-out',fill:'forwards'}).finished;
+ vxNoise(true);vxc.style.opacity=.9;vxl.animate([{transform:'scale(1,.004)',opacity:1},{transform:'scale(1,1)',opacity:.15}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+ vxo.textContent=chTag(ch);vxo.style.opacity=1;swap();await sleep(460);await vxEnd(460)}
+async function crtOff(swap){vxReset();VX.style.background='transparent';vxl.style.opacity=1;vxl.style.background='#e9f4ff';
+ await vxl.animate([{transform:'scale(1,1)',opacity:.0,background:'#000'},{transform:'scale(1,1)',opacity:1,background:'#e9f4ff',offset:.3},{transform:'scale(1,.004)',opacity:1}],{duration:360,easing:'cubic-bezier(.7,0,.8,.4)',fill:'forwards'}).finished;
+ VX.style.background='#050403';await vxl.animate([{transform:'scale(1,.004)'},{transform:'scale(.006,.004)'}],{duration:220,easing:'cubic-bezier(.7,0,.8,.4)',fill:'forwards'}).finished;
+ await vxl.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}).finished;swap();await sleep(80);await vxEnd(520)}
+const rectClip=r=>`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round 14px)`;
+async function zoomIn(p,i,swap){let sr=$('#tvscr').getBoundingClientRect();if(sr.bottom<40||sr.top>innerHeight-40){const w=innerWidth*.3,h=w*.75;sr={left:innerWidth/2-w/2,right:innerWidth/2+w/2,top:innerHeight/2-h/2,bottom:innerHeight/2+h/2}}vxReset();VX.style.background=p.c.b;vxNoise(true);
+ VX.animate([{clipPath:rectClip(sr)},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:640,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});vxc.animate([{opacity:.55},{opacity:.12}],{duration:640,fill:'forwards'});
+ vxo.textContent=chTag(i)+' · LIVE';vxo.style.opacity=1;await sleep(640);swap();await sleep(140);await vxEnd(440)}
+async function zoomOut(p,swap){vxReset();VX.style.background=p.c.b;vxNoise(true);vxc.style.opacity=.12;vxo.textContent='◀ KB TV';vxo.style.opacity=1;
+ await VX.animate([{opacity:0},{opacity:1}],{duration:200,fill:'forwards'}).finished;swap();await sleep(60);
+ const sr=$('#tvscr').getBoundingClientRect();vxo.style.opacity=0;vxc.animate([{opacity:.12},{opacity:.6}],{duration:560,fill:'forwards'});
+ await VX.animate([{clipPath:'inset(0px 0px 0px 0px round 0px)',opacity:1},{clipPath:rectClip(sr),opacity:1}],{duration:560,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished;await vxEnd(260)}
+async function chSwitch(i,swap){vxReset();vxNoise(true);vxc.style.opacity=1;vxo.textContent=chTag(i);vxo.style.opacity=1;await VX.animate([{opacity:0},{opacity:1}],{duration:140,fill:'forwards'}).finished;swap();await sleep(260);await vxEnd(320)}
 addEventListener('hashchange',()=>route(false));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;if(a.getAttribute('href')===location.hash){e.preventDefault();route(false)}});
 
@@ -1327,15 +1381,16 @@ function renderRoom(i){const p=PROJ[i],c=p.c,nx=PROJ[(i+1)%PROJ.length],el=$('#v
  const vars={'--rb':c.b,'--rt':c.t,'--ra':c.a,'--rs':c.s,'--rm':c.m,'--rl':rgba(c.t,.18),'--nb':nx.c.b,'--nt':nx.c.t};for(const k in vars)el.style.setProperty(k,vars[k]);
  const isNum=v=>/^[\d.]+$/.test(v);
  const nums=p.nums?p.nums.map(nm=>`<div data-r><b class="h">${isNum(nm[0])?`<span data-n="${nm[0]}">0</span>`:esc(nm[0])}${esc(nm[1])}</b><span>${esc(nm[2])}</span></div>`).join(''):p.facts.map(f=>`<div data-r><b class="h fx">${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
- el.innerHTML=`<div id="rprog"></div><header class="prh"><div class="tp"><a href="#work">← All work</a><span>${i+1} of 8</span></div><div class="ghost h" aria-hidden="true">0${i+1}</div>
+ el.innerHTML=`<div id="rprog"></div><header class="prh"><div class="tp"><a href="#work/${p.k}">← Back to the TV</a><span class="chnav"><a href="#${PROJ[(i+PROJ.length-1)%PROJ.length].k}" aria-label="Previous channel">CH ▼</a><span>CH ${String(i+1).padStart(2,"0")} of 08</span><a href="#${nx.k}" aria-label="Next channel">CH ▲</a></span></div><div class="ghost h" aria-hidden="true">0${i+1}</div>
   <div class="prg"><div><span class="stamp">${esc(p.stamp||p.status)}</span><h1 class="h sp">${esc(p.n).replace(' ','<br>')}</h1><p class="pitch" data-r>${esc(p.pitch)}</p></div><div><div class="stage" data-r><canvas id="mot" aria-label="Animation showing what ${esc(p.n)} does"></canvas></div><div class="stcap">Illustrative animation, not a screen recording.</div></div></div>
   <div class="meta" data-r><div><span>Role</span><b>${esc(p.role)}</b></div><div><span>Year</span><b>${esc(p.y)}</b></div><div><span>Status</span><b>${esc(p.status)}</b></div><div><span>Built with</span><b>${esc(p.stack.slice(0,3).join(' · '))}</b></div></div></header>
  <section class="prs"><div class="sl">The problem</div><p class="q" data-r>${esc(p.problem)}</p></section>
  ${p.steps?`<section class="prs"><div class="sl">How it works</div><div class="dg"><svg id="dgv" role="img" aria-label="System diagram of ${esc(p.n)}"></svg></div></section>`:''}
  <section class="prs"><div class="sl">${p.nums?'By the numbers':'Quick facts'}</div><div class="pn">${nums}</div>
   <div class="pg3"><div data-r><div class="sl">What I did</div><p>${esc(p.part)}</p></div><div data-r><div class="sl">Stack</div><div class="chips">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-   <div class="prback">${p.r?`<a class="btn" href="${GH}${p.r}" style="background:${c.t};color:${c.b};border-color:${c.t}">View the repo <em style="background:${c.b};color:${c.t}">↗</em></a>`:`<span style="opacity:.7;font-size:15px">Repo isn’t public yet</span>`}<a class="btn g" href="#work">All work</a></div></div></div></section>
- <a class="nxt" href="#${nx.k}"><span class="lbl">Next project · ${String((i+1)%PROJ.length+1).padStart(2,'0')}</span><span class="h">${esc(nx.n)} →</span><span class="se">${esc(nx.pitch)}</span></a>`;
+   <div class="prback">${p.r?`<a class="btn" href="${GH}${p.r}" style="background:${c.t};color:${c.b};border-color:${c.t}">View the repo <em style="background:${c.b};color:${c.t}">↗</em></a>`:`<span style="opacity:.7;font-size:15px">Repo isn’t public yet</span>`}<a class="btn g" href="#work/${p.k}">Back to the TV</a></div></div></div></section>
+ <a class="nxt" href="#${nx.k}"><span class="lbl">Next channel · CH ${String((i+1)%PROJ.length+1).padStart(2,'0')}</span><span class="h">${esc(nx.n)} →</span><span class="se">${esc(nx.pitch)}</span></a>`;
+ el.insertAdjacentHTML('beforeend',`<div class="chbug" aria-hidden="true"><i></i>LIVE · CH ${String(i+1).padStart(2,'0')} · KB TV</div>`);
  el.querySelectorAll('.sp').forEach(e=>split(e));watch(el);watchN(el);
  const h1=el.querySelector('.prh h1');const fit=()=>{h1.style.fontSize='';const cs=parseFloat(getComputedStyle(h1).fontSize),pcs=getComputedStyle(h1.parentElement),avail=(h1.parentElement.clientWidth-parseFloat(pcs.paddingLeft)-parseFloat(pcs.paddingRight))*.98,mw=Math.max(...[...h1.querySelectorAll('.ln')].map(l=>l.scrollWidth));if(mw>avail)h1.style.fontSize=cs*avail/mw+'px'};fit();document.fonts&&document.fonts.ready.then(fit);
  if(p.steps)diagram($('#dgv'),p.steps);
@@ -1447,14 +1502,14 @@ const TV=(()=>{const cv=$('#tvc'),scr=$('#tvscr'),osd=$('#osd'),sig=$('#sig'),l3
  const aim=(el,isL)=>a=>{a=clamp(a,-80,80);if(isL)al=a;else ar=a;el.style.setProperty('--a',a+'deg');el.setAttribute('aria-valuenow',Math.round(a));showSig()};
  drag(aL,base,aim(aL,true));drag(aR,base,aim(aR,false));
  [[aL,true],[aR,false]].forEach(([el,isL])=>el.addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-5:e.key==='ArrowRight'?5:0;if(d){e.preventDefault();e.stopPropagation();aim(el,isL)((isL?al:ar)+d)}}));
- pwr.addEventListener('click',()=>setPower(!power));$('#rpwr').addEventListener('click',()=>setPower(!power));
+ const offBack=()=>{if(power){setPower(false);setTimeout(()=>{if(!power)location.hash='#selected'},650)}else setPower(true)};pwr.addEventListener('click',offBack);$('#rpwr').addEventListener('click',offBack);
  $('#rnum').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&power)tune(+b.dataset.c)});
  $('#dnums').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&power)tune(+b.dataset.c)});
  $('#chup').addEventListener('click',()=>power&&tune(ch+1));$('#chdn').addEventListener('click',()=>power&&tune(ch-1));
  $('#gl').addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li');if(!li)return;if(!power)setPower(true);tune(+li.dataset.c);const top=$('.tvz').getBoundingClientRect().top+scrollY-70;lenis?lenis.scrollTo(top):scrollTo({top,behavior:'smooth'})});
  addEventListener('keydown',e=>{if(!on||e.target.matches('input')||e.target.closest('.rod'))return;if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();power&&tune(ch+1)}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();power&&tune(ch-1)}else if(/^[1-8]$/.test(e.key))power&&tune(+e.key-1);else if(e.key==='Enter'&&(document.activeElement===document.body||!document.activeElement))location.hash=PROJ[ch].k});
  tune(0);
- return{on(v){on=v;if(v&&power){scr.classList.remove('pon');void scr.offsetWidth;scr.classList.add('pon');tune(ch)}},
+ return{get ch(){return ch},set(i,now){ch=clamp(i,0,N-1);if(now&&power)tune(ch)},on(v){on=v;if(v&&!power){setPower(true);return}if(v&&power){scr.classList.remove('pon');void scr.offsetWidth;scr.classList.add('pon');tune(ch)}},
   step(t){const r=cv.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const now=performance.now(),dpr=Math.min(devicePixelRatio,2);if(o.w!==r.width||o.h!==r.height){o.w=r.width;o.h=r.height;cv.width=r.width*dpr;cv.height=r.height*dpr}
    const x=o.x||(o.x=cv.getContext('2d')),el=now-sw;x.setTransform(dpr,0,0,dpr,0,0);if(now-osdT>2400)osd.classList.remove('on');if(now-sigT>2200)sig.classList.remove('on');
    if(!power)return;
@@ -1472,11 +1527,14 @@ const FW=(()=>{const sec=$('#selected'),wheel=$('#wheel'),cabs=$('#cabs'),ww=$('
  for(let i=0;i<16;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8;g+=`<line class="br" x1="${(120*Math.cos(a)).toFixed(1)}" y1="${(120*Math.sin(a)).toFixed(1)}" x2="${(232*Math.cos(b)).toFixed(1)}" y2="${(232*Math.sin(b)).toFixed(1)}"/>`}
  for(let i=0;i<48;i++){const a=i*Math.PI/24;g+=`<circle class="bulb${i%2?' o':''}" r="4.5" cx="${(241*Math.cos(a)).toFixed(1)}" cy="${(241*Math.sin(a)).toFixed(1)}"/>`}
  g+='<circle r="26" fill="var(--sg)"/><circle r="9" fill="var(--ink)"/>';wheel.innerHTML=`<g id="wg">${g}</g>`;const wg=$('#wg');
- cabs.innerHTML=PROJ.map((p,i)=>`<a class="gon" href="#${p.k}" style="--cb:${p.c.b};--ct:${p.c.t}" aria-label="${esc(p.n)}"><div class="hg"></div><div class="rf"></div><div class="bx"><div class="wn"><i class="rd"></i></div><b>${esc(p.n)}</b></div></a>`).join('');
+ cabs.innerHTML=PROJ.map((p,i)=>`<a class="gon" href="#work/${p.k}" data-ci="${i}" style="--cb:${p.c.b};--ct:${p.c.t}" aria-label="${esc(p.n)}"><div class="hg"></div><div class="rf"></div><div class="bx"><div class="wn"><i class="rd"></i></div><b>${esc(p.n)}</b></div></a>`).join('');
+ ww.insertAdjacentHTML('beforeend','<button class="hub" id="hub" type="button" aria-label="Switch on KB TV to see all work"><i></i><span>▶ TAP · ALL WORK</span></button>');const hub=$('#hub');
+ hub.addEventListener('click',()=>{NAVFX={rect:hub.getBoundingClientRect()};location.hash='#work'});
+ $$('.gon').forEach(g=>g.addEventListener('click',()=>{NAVFX={rect:g.getBoundingClientRect()}}));panel.addEventListener('click',()=>{NAVFX={rect:hub.getBoundingClientRect()}});
  const gons=$$('.gon'),sw=gons.map(()=>({a:0,v:0}));let cur=-1,lastRot=0,o=null,rotC=null,fwT=0,stl=0,dk=-1;
- const setPanel=i=>{const p=PROJ[i],st=p.nums?p.nums[0]:[p.facts[0][0],'',p.facts[0][1]];panel.href='#'+p.k;panel.style.setProperty('--ps',p.c.s);
-  panel.innerHTML=`<div class="t"><span>NOW BOARDING · CABIN ${String(i+1).padStart(2,'0')}</span><span class="st2">${esc(p.stamp||p.status)}</span></div><h3 class="h">${esc(p.n)}</h3><p>${esc(p.pitch)}</p><div class="stg" style="background:${p.c.s}"><canvas aria-label="Animation of ${esc(p.n)}"></canvas></div><div class="ft"><div style="display:flex;align-items:baseline;gap:10px"><b>${esc(st[0]+st[1])}</b><small>${esc(st[2])}</small></div><span class="btn" style="min-height:42px">Ride it <em>→</em></span></div>`;
-  panel.classList.remove('sw');void panel.offsetWidth;panel.classList.add('sw');o={cv:panel.querySelector('canvas'),w:0,h:0};
+ const setPanel=i=>{const p=PROJ[i],st=p.nums?p.nums[0]:[p.facts[0][0],'',p.facts[0][1]];panel.href='#work/'+p.k;panel.style.setProperty('--ps',p.c.s);
+  panel.innerHTML=`<div class="t"><span>NOW BOARDING · CABIN ${String(i+1).padStart(2,'0')}</span><span class="st2">${esc(p.stamp||p.status)}</span></div><h3 class="h">${esc(p.n)}</h3><p>${esc(p.pitch)}</p><div class="ft"><div style="display:flex;align-items:baseline;gap:10px"><b>${esc(st[0]+st[1])}</b><small>${esc(st[2])}</small></div><span class="btn" style="min-height:42px">Watch on KB TV <em>▶</em></span></div>`;
+  panel.classList.remove('sw');void panel.offsetWidth;panel.classList.add('sw');o=null;
   gons.forEach((c,j)=>c.classList.toggle('on',j===i));$('#fwn').textContent=`Cabin ${i+1} of ${N}`};
  const ST2={dock:-1,df:0,f:0};
  return{st:ST2,step(t){if(!vis(sec))return;const P=secP(sec).p,f=P*(N-1),nw=performance.now()/1000,dt=Math.min(.05,nw-(fwT||nw));fwT=nw;
@@ -1487,7 +1545,7 @@ const FW=(()=>{const sec=$('#selected'),wheel=$('#wheel'),cabs=$('#cabs'),ww=$('
   const ti=clamp(Math.round(rot/STEP),0,N-1),docked=tu===0&&Math.abs(rot-ti*STEP)<.6?ti:-1;
   if(docked!==dk){dk=docked;ST2.dock=docked;gons.forEach((g,j)=>g.classList.toggle('dock',j===docked))}
   wg.setAttribute('transform',`rotate(${-rot})`);
-  const W=ww.clientWidth,R=W*250/600,c=W/2;
+  const W=ww.clientWidth,R=W*250/600,c=W/2;hub.style.setProperty('--hs',Math.max(46,W*.12)+'px');hub.style.transform=`translate(${c}px,${c}px)`;
   gons.forEach((el,i)=>{const th=(90+i*STEP-rot)*Math.PI/180,s=sw[i];s.v+=dr*.06;s.v=s.v*.9-s.a*.06;s.a=clamp(s.a+s.v,-25,25);el.style.transform=`translate(${c+R*Math.cos(th)}px,${c+R*Math.sin(th)}px) rotate(${s.a}deg)`});
   const i=ti;if(i!==cur){cur=i;setPanel(i)}$('#fwb').style.width=P*100+'%';
   if(o&&innerWidth>860){const p=PROJ[cur];drawMo(o,MO[p.mo],p.c,t)}}}})();
@@ -1656,7 +1714,7 @@ const LOOP=(()=>{const home=$('#v-home'),world=$('#world'),stage=home;
  addEventListener('keydown',e=>{if(!act||e.target.matches('input,textarea'))return;const m={ArrowDown:.35,ArrowRight:.35,PageDown:.9,' ':.9,ArrowUp:-.35,ArrowLeft:-.35,PageUp:-.9}[e.key];if(m!=null){e.preventDefault();Vt+=m*H}if(e.key==='Home'){e.preventDefault();go('home')}});
  const mm=$('#mmap');mm.innerHTML=GRID.map((g,i)=>`<button type="button" style="grid-column:${g[0]+1};grid-row:${g[1]+1}" data-i="${i}" aria-label="Go to ${NAMES[i]}"></button>`).join('')+'<span id="mml"></span>';
  mm.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(['home','about','journey','skills','selected','order','lead','contact'][+b.dataset.i])});
- return{pans:PANS,geo:()=>({W,H,SX,SY}),seek(pi,loc){if(!act)return;const base=Vt-mod(Vt);Vt=base+ST[pi]+clamp(loc)*D[pi]},on(v){act=v;document.documentElement.classList.toggle('loop',v);if(v){lenis&&lenis.stop();scrollTo(0,0);budget()}else{lenis&&lenis.start()}},go,
+ return{pans:PANS,geo:()=>({W,H,SX,SY}),seek(pi,loc,inst){if(!act)return;const base=Vt-mod(Vt);Vt=base+ST[pi]+clamp(loc)*D[pi];if(inst){V=Vp=Vt}},on(v){act=v;document.documentElement.classList.toggle('loop',v);if(v){lenis&&lenis.stop();scrollTo(0,0);budget()}else{lenis&&lenis.start()}},go,
   step(){if(!act)return null;V+=(Vt-V)*(reduce?1:.085);if(Math.abs(Vt-V)<.05)V=Vt;const dV=V-Vp;Vp=V;const s=locate(V);seg=s;
    let cx,cy,sc=1,rx=0,ry=0;const a=GRID[s.i];
    if(s.dwell){cx=a[0]*SX;cy=a[1]*SY;const p=PANS[s.i],m=ms(p);if(m>0)p.scrollTop=clamp(s.px-H*.12,0,m);LP.set(p,s.loc)}
